@@ -1,0 +1,158 @@
+# Project Semester 3 — Using Agile with Raspberry Pi and Sensors for Humidity Trend Modelling and Prediction
+
+An end-to-end demonstrator: an acquisition module for a Raspberry Pi with an FC-28
+soil-moisture sensor samples soil moisture every 30 minutes, the series is cleaned and
+normalised, and five forecasters (persistence, linear trend, AR(4), LSTM, LSTM ensemble)
+produce **12-hour forecasts**. The work was planned and executed inside a single two-week
+Scrum Sprint.
+
+**No soil-moisture probe was available for this run.** The wiring, the calibration and the
+`spidev` read loop are specified and coded (§3 below), but every measurement in `data/raw`
+is produced by the physics-based simulator in `src/simulate_sensor.py`, not by a probe in a
+pot. That is stated again in §3.1, §3.4 and §4.2 of the report; the report's conclusions
+should be re-checked on real measurements before they are trusted for a deployment.
+
+Everything runs with **numpy + matplotlib only** — no deep-learning framework is required.
+The LSTM is implemented from scratch (forward pass, analytic back-propagation through
+time, Adam) so that the same code can run on the Raspberry Pi itself.
+
+---
+
+## 1. Repository layout
+
+```
+ProjectSem3/
+├── agile/
+│   ├── sprint_data.py                 # single source of truth for all Agile artefacts
+│   └── Scrum_Sprint1_Burndown.xlsx    # product backlog, sprint backlog, burndown chart
+├── data/
+│   ├── raw/                           # sensor_raw.csv (+ sensor_truth.csv for evaluation)
+│   └── processed/                     # cleaned and normalised series
+├── docs/
+│   ├── ProjectSemester3_Report.docx   # technical report (source)
+│   └── ProjectSemester3_Report.pdf    # submission copy
+├── figures/                           # every figure used in the report
+├── out/                               # JSON metrics produced by the pipeline
+├── src/
+│   ├── common.py                      # paths and acquisition constants
+│   ├── import_external.py             # 1-min public dataset -> 30-min project schema
+│   ├── preprocess.py                  # gap filling, denoising, normalisation
+│   ├── analyze.py                     # descriptive statistics and figures
+│   ├── models.py                      # persistence, trend, AR(4), LSTM
+│   ├── evaluate.py                    # rolling-origin 12-hour forecasts + metrics
+│   ├── plot_burndown.py               # Sprint burndown figure
+│   ├── plot_diagrams.py               # architecture and wiring figures
+│   └── run_pipeline.py                # run everything in order
+├── tools/
+│   ├── build_agile_xlsx.py            # Excel Scrum workbook
+│   ├── build_report.py                # technical report builder
+│   ├── report_lib.py                  # docx styling helpers
+│   └── tune_lstm.py                   # LSTM hyper-parameter search (validation only)
+└── video/
+    └── demo_script.md                 # script / storyboard of the < 10 min demo
+```
+
+## 2. Reproducing the results
+
+```bash
+# matplotlib + numpy (Python 3.10+)
+python -m pip install -r requirements.txt
+
+# full pipeline: acquire -> clean -> analyse -> model -> evaluate -> figures
+python src/run_pipeline.py
+```
+
+The Excel workbook and the report are built with the python-docx / openpyxl stack:
+
+```bash
+python tools/build_agile_xlsx.py
+python tools/build_report.py
+```
+
+### Filling in the cover page
+
+The six cover fields (name, NUIST ID, SETU ID, e-mail, GitHub URL, video URL) are read from
+`out/report_meta.json`. Create it and rebuild the report:
+
+```json
+{
+  "name": "Your Name",
+  "nuist_id": "2023xxxxxx",
+  "setu_id": "20xxxxxx",
+  "email": "you@example.com",
+  "github": "https://github.com/<user>/ProjectSem3_2025",
+  "video": "https://www.bilibili.com/video/BVxxxxxxxx"
+}
+```
+
+If the file is absent the fields are rendered as blank rules, ready to be filled by hand.
+
+### Rebuilding the report with a correct table of contents
+
+The contents page needs the real page numbers, which only exist after a first render:
+
+```bash
+python tools/build_report.py                     # 1. DOCX with placeholder numbers
+# 2. convert DOCX -> PDF (LibreOffice / Word "Save as PDF")
+python tools/make_toc_pages.py docs/ProjectSemester3_Report.pdf   # 3. locate headings
+python tools/build_report.py                     # 4. DOCX with real page numbers
+# 5. convert again; the pagination is stable because only the numbers changed
+```
+
+## 3. Running it on real hardware
+
+`src/simulate_sensor.py` exposes `simulate()`. To use a physical rig, replace that function
+with the MCP3008 read below — the CSV schema stays identical, so nothing downstream changes.
+The 620 / 310 calibration pair is the usual value for this module; re-measure it on the
+actual soil and probe spacing before trusting the percentages:
+
+```python
+import spidev, time, csv
+from datetime import datetime
+
+spi = spidev.SpiDev()
+spi.open(0, 0)                      # bus 0, CE0
+spi.max_speed_hz = 1_350_000
+
+def read_adc(channel: int) -> int:
+    r = spi.xfer2([1, (8 + channel) << 4, 0])
+    return ((r[1] & 3) << 8) | r[2]         # 0..1023
+
+while True:
+    raw = read_adc(0)                       # FC-28 analogue output on CH0
+    moisture = 100.0 * (620 - raw) / (620 - 310)   # calibrated: 620 dry, 310 wet
+    with open("data/raw/sensor_raw.csv", "a", newline="") as fh:
+        csv.writer(fh).writerow([datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+                                 "", round(moisture, 1), "", "", ""])
+    time.sleep(1800)
+```
+
+## 4. Headline results (12-hour rolling forecasts, % VWC)
+
+| Model | RMSE | MAE | MAPE | R² |
+|---|---|---|---|---|
+| Persistence | 4.193 | 3.280 | 6.87 % | −0.269 |
+| Linear regression (time trend) | 10.922 | 8.511 | 17.78 % | −7.612 |
+| Linear regression AR(4) | **2.947** | **2.160** | **4.56 %** | **0.373** |
+| LSTM (24) | 4.235 | 2.867 | 6.07 % | −0.295 |
+| LSTM (3-seed ensemble) | 4.606 | 2.879 | 6.18 % | −0.532 |
+
+On the 97-day record the moisture is a saw-tooth driven by an automatic irrigation pump.
+The short-lag AR(4) model is the best forecaster; a linear trend, best on a smooth decay,
+fails badly because it extrapolates a slope across irrigation resets it cannot see. The
+report discusses the mechanism in Section 4.8.
+
+## 5. Agile artefacts
+
+* `agile/Scrum_Sprint1_Burndown.xlsx` — product backlog (9 user stories, 40 story points,
+  60 h), sprint backlog (24 tasks), burndown table with live Excel formulas and a chart.
+* `figures/fig5_burndown.png` — the same burndown chart as used in the report.
+* All Agile numbers are defined once in `agile/sprint_data.py`; the workbook, the figure
+  and the report are all generated from it, so they cannot drift apart.
+
+## 6. Licence / attribution
+
+Coursework for *Project Semester 3* (NUIST / SETU). The datasets in `data/raw` are produced
+by the simulator described in `src/simulate_sensor.py`, because no soil-moisture sensor was
+available; once a probe is in hand, swap `simulate()` for the MCP3008 read in §3 and re-run
+the pipeline.

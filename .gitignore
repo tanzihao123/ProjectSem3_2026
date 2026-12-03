@@ -1,0 +1,16 @@
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+
+# local scratch
+tmp/
+out/toc_probe.docx
+out/toc_probe.pdf
+out/toc_pages.json.bak
+
+# OS noise
+Thumbs.db
+desktop.ini
+.DS_Store
+
+data/external/irrigation_continuous_v6.csv

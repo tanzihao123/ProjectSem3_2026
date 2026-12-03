@@ -1,0 +1,8 @@
+# Runtime dependencies of the ProjectSem3 pipeline.
+# The modelling code itself needs numpy only; matplotlib is used for the figures.
+numpy>=1.24
+matplotlib>=3.7
+
+# Tooling (report and workbook generation, run with a Python that has these)
+python-docx>=1.1
+openpyxl>=3.1
