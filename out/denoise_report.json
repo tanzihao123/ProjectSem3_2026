@@ -1,0 +1,63 @@
+{
+  "grid_points": 4656,
+  "missing_readings": 0,
+  "median_window": 5,
+  "moving_average_window": 5,
+  "truth_available": false,
+  "note": "No noise-free reference exists for the public dataset, so the cleaning stage is described with truth-free statistics: a von Neumann noise estimate from second differences and the mean absolute step.",
+  "spikes_moved_gt_1pct": 119,
+  "candidates": {
+    "raw_interpolated": {
+      "sigma_noise_est": 0.4361,
+      "mean_abs_step": 0.6852,
+      "std": 4.8254,
+      "min": 38.34,
+      "max": 67.52
+    },
+    "median_only": {
+      "sigma_noise_est": 0.2464,
+      "mean_abs_step": 0.4262,
+      "std": 4.7707,
+      "min": 38.82,
+      "max": 66.56
+    },
+    "moving_average_only": {
+      "sigma_noise_est": 0.1081,
+      "mean_abs_step": 0.4269,
+      "std": 4.702,
+      "min": 38.818,
+      "max": 66.698
+    },
+    "median_then_moving_average": {
+      "sigma_noise_est": 0.0878,
+      "mean_abs_step": 0.4054,
+      "std": 4.6635,
+      "min": 38.97,
+      "max": 66.486
+    }
+  },
+  "train_fraction": 0.7,
+  "train_points": 3259,
+  "scaling": {
+    "soil_moisture_pct": {
+      "min": 38.97,
+      "max": 65.156
+    },
+    "soil_temp_c": {
+      "min": 24.140000000000004,
+      "max": 28.974000000000004
+    },
+    "air_temp_c": {
+      "min": 27.528,
+      "max": 31.896
+    },
+    "air_humidity_pct": {
+      "min": 36.644000000000005,
+      "max": 66.978
+    },
+    "soil_moisture_raw_pct": {
+      "min": 38.34,
+      "max": 65.85
+    }
+  }
+}

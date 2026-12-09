@@ -1,0 +1,98 @@
+{
+  "soil_moisture_pct": {
+    "n": 4656,
+    "mean": 50.702,
+    "std": 4.664,
+    "min": 38.97,
+    "q1": 47.258,
+    "median": 50.73,
+    "q3": 53.524,
+    "max": 66.486,
+    "range": 27.516,
+    "cv_pct": 9.2
+  },
+  "soil_temp_c": {
+    "n": 4656,
+    "mean": 26.974,
+    "std": 0.999,
+    "min": 24.14,
+    "q1": 26.329,
+    "median": 27.13,
+    "q3": 27.736,
+    "max": 29.466,
+    "range": 5.326,
+    "cv_pct": 3.7
+  },
+  "air_temp_c": {
+    "n": 4656,
+    "mean": 29.835,
+    "std": 1.025,
+    "min": 26.2,
+    "q1": 29.198,
+    "median": 29.743,
+    "q3": 30.514,
+    "max": 34.138,
+    "range": 7.938,
+    "cv_pct": 3.44
+  },
+  "air_humidity_pct": {
+    "n": 4656,
+    "mean": 58.091,
+    "std": 5.9,
+    "min": 36.644,
+    "q1": 53.925,
+    "median": 58.858,
+    "q3": 62.212,
+    "max": 72.994,
+    "range": 36.35,
+    "cv_pct": 10.16
+  },
+  "soil_moisture_raw_pct": {
+    "n": 4656,
+    "mean": 50.692,
+    "std": 4.826,
+    "min": 38.34,
+    "q1": 47.17,
+    "median": 50.725,
+    "q3": 53.67,
+    "max": 67.52,
+    "range": 29.18,
+    "cv_pct": 9.52
+  },
+  "_meta": {
+    "sampling_minutes": 30,
+    "records": 4656,
+    "from": "2026-05-12 00:00",
+    "to": "2026-08-16 23:30",
+    "denoise_summary": {
+      "raw_interpolated": {
+        "sigma_noise_est": 0.4361,
+        "mean_abs_step": 0.6852,
+        "std": 4.8254,
+        "min": 38.34,
+        "max": 67.52
+      },
+      "median_only": {
+        "sigma_noise_est": 0.2464,
+        "mean_abs_step": 0.4262,
+        "std": 4.7707,
+        "min": 38.82,
+        "max": 66.56
+      },
+      "moving_average_only": {
+        "sigma_noise_est": 0.1081,
+        "mean_abs_step": 0.4269,
+        "std": 4.702,
+        "min": 38.818,
+        "max": 66.698
+      },
+      "median_then_moving_average": {
+        "sigma_noise_est": 0.0878,
+        "mean_abs_step": 0.4054,
+        "std": 4.6635,
+        "min": 38.97,
+        "max": 66.486
+      }
+    }
+  }
+}
