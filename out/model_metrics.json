@@ -1,0 +1,113 @@
+{
+  "protocol": {
+    "samples": 4656,
+    "train_points": 3259,
+    "test_points": 1397,
+    "sampling_minutes": 30,
+    "horizon_steps": 24,
+    "horizon_hours": 12.0,
+    "forecast_origins": [
+      "2026-07-18 21:30",
+      "2026-07-28 10:00",
+      "2026-08-06 23:00",
+      "2026-08-16 11:30"
+    ],
+    "scaling_min": 38.97,
+    "scaling_max": 65.156
+  },
+  "models": {
+    "Persistence": {
+      "rmse_pct": 4.1929,
+      "mae_pct": 3.2797,
+      "mape_pct": 6.867,
+      "r2": -0.2692,
+      "rmse_per_origin_pct": [
+        2.5356,
+        2.8291,
+        2.5617,
+        7.0233
+      ],
+      "abs_error_at_12h_pct": 4.3325
+    },
+    "Linear trend": {
+      "rmse_pct": 10.9219,
+      "mae_pct": 8.5106,
+      "mape_pct": 17.779,
+      "r2": -7.6117,
+      "rmse_per_origin_pct": [
+        3.3391,
+        10.1106,
+        3.1129,
+        18.8173
+      ],
+      "abs_error_at_12h_pct": 9.6601
+    },
+    "Linear AR(4)": {
+      "rmse_pct": 2.947,
+      "mae_pct": 2.1598,
+      "mape_pct": 4.559,
+      "r2": 0.373,
+      "rmse_per_origin_pct": [
+        2.4054,
+        2.2493,
+        1.3308,
+        4.7034
+      ],
+      "abs_error_at_12h_pct": 2.1712,
+      "one_step_rmse_pct": 0.148
+    },
+    "LSTM (24)": {
+      "rmse_pct": 4.2351,
+      "mae_pct": 2.8673,
+      "mape_pct": 6.066,
+      "r2": -0.2949,
+      "rmse_per_origin_pct": [
+        3.4355,
+        2.3054,
+        1.3994,
+        7.2574
+      ],
+      "abs_error_at_12h_pct": 5.2301
+    },
+    "LSTM ensemble": {
+      "rmse_pct": 4.6061,
+      "mae_pct": 2.8789,
+      "mape_pct": 6.183,
+      "r2": -0.5316,
+      "rmse_per_origin_pct": [
+        4.019,
+        2.2072,
+        0.2967,
+        7.9844
+      ],
+      "abs_error_at_12h_pct": 5.1325
+    }
+  },
+  "training": {
+    "lstm_seeds": [
+      7,
+      11,
+      23
+    ],
+    "lstm_train_seconds": 292.22,
+    "lstm_final_train_mse": [
+      0.601078,
+      0.650659,
+      0.13139
+    ],
+    "lstm_final_val_mse": [
+      0.977865,
+      0.86682,
+      1.085022
+    ],
+    "lstm_params": 3096,
+    "ar_train_rmse_norm": 0.005498,
+    "ar_coefficients": [
+      0.00241,
+      2.46262,
+      -1.89726,
+      0.2867,
+      0.14256
+    ]
+  }
+}
