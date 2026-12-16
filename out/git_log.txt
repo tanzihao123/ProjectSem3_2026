@@ -1,0 +1,9 @@
+﻿320cbf2|2026-12-15 20:05|docs: report builder, demo video script and submission package
+fa6e3c9|2026-12-14 11:15|feat(diagrams): system architecture and wiring figures
+944041e|2026-12-13 16:25|feat(eval): rolling-origin 12-hour forecasts, metrics and comparison figures
+1e88417|2026-12-11 21:40|feat(models): persistence, linear trend, AR(4) and a numpy LSTM
+17e854b|2026-12-10 10:35|feat(agile): product backlog, sprint backlog and Excel burndown workbook
+8e6eb65|2026-12-09 17:10|feat(analysis): descriptive statistics and time-series figures
+f97935d|2026-12-07 19:50|feat(preprocess): gap filling, median + moving average denoising, min-max scaling
+d6574de|2026-12-05 15:20|feat(data): public dataset import (1-min -> 30-min), acquisition path
+a8a2bc6|2026-12-03 09:40|chore: project skeleton, shared configuration and README

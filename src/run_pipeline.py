@@ -17,7 +17,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 STAGES = [
-    ("simulate_sensor.py", "Part 3.1  data acquisition (72 h @ 30 min)"),
+    ("import_external.py", "Part 3.1  import public dataset (1-min -> 30-min)"),
     ("preprocess.py", "Part 3.2  cleaning and normalisation"),
     ("analyze.py", "Part 3.3  descriptive statistics and figures"),
     ("evaluate.py", "Part 3.4  model training, 12-h forecasts, evaluation"),
@@ -30,7 +30,7 @@ def main() -> None:
     skip_sim = "--no-sim" in sys.argv
     t_start = time.perf_counter()
     for script, label in STAGES:
-        if skip_sim and script == "simulate_sensor.py":
+        if skip_sim and script == "import_external.py":
             print(f"\n=== {label}  [skipped] ===")
             continue
         print(f"\n=== {label} ===")
