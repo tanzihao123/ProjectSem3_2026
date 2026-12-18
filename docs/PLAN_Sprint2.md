@@ -109,7 +109,7 @@ Part 3 的 assignment 原文允许："If data collection is challenging, use pub
 |---|---|---|---|---|
 | 7.1 | `run_pipeline.py --dataset external` 一键跑通 | 我 | 脚本 | 干净环境可复现 |
 | 7.2 | 本地提交（新增 commit，不改写 Sprint 1 历史） | 我 | git 历史 | 工作区干净 |
-| 7.3 | 建/绑定远端 `ProjectSem3_2025` 并 push | **你** | GitHub 仓库 | 网页可见 |
+| 7.3 | 建/绑定远端 `ProjectSem3_2026` 并 push | **你** | GitHub 仓库 | 网页可见 |
 | 7.4 | 导出 `git log` 到附录 | 我 | 报告附录 A | 与仓库一致 |
 
 ### Part 8｜报告（1–2 天）

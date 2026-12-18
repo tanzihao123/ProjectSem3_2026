@@ -124,7 +124,7 @@ PRODUCT_BACKLOG = [
         "points": 2,
         "hours": 4,
         "owner": "Developer",
-        "acceptance": "Repository ProjectSem3_2025 public, >= 8 commits, commit history exported into the report appendix.",
+        "acceptance": "Repository ProjectSem3_2026 public, >= 8 commits, commit history exported into the report appendix.",
     },
 ]
 

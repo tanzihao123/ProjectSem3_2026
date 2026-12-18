@@ -1,4 +1,5 @@
-﻿320cbf2|2026-12-15 20:05|docs: report builder, demo video script and submission package
+﻿fc4f49f|2026-12-16 09:30|docs: report and workbook regenerated on the public dataset
+320cbf2|2026-12-15 20:05|docs: report builder, demo video script and submission package
 fa6e3c9|2026-12-14 11:15|feat(diagrams): system architecture and wiring figures
 944041e|2026-12-13 16:25|feat(eval): rolling-origin 12-hour forecasts, metrics and comparison figures
 1e88417|2026-12-11 21:40|feat(models): persistence, linear trend, AR(4) and a numpy LSTM

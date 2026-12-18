@@ -80,7 +80,7 @@ The six cover fields (name, NUIST ID, SETU ID, e-mail, GitHub URL, video URL) ar
   "nuist_id": "2023xxxxxx",
   "setu_id": "20xxxxxx",
   "email": "you@example.com",
-  "github": "https://github.com/<user>/ProjectSem3_2025",
+  "github": "https://github.com/<user>/ProjectSem3_2026",
   "video": "https://www.bilibili.com/video/BVxxxxxxxx"
 }
 ```
