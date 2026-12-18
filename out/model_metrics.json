@@ -89,7 +89,7 @@
       11,
       23
     ],
-    "lstm_train_seconds": 292.22,
+    "lstm_train_seconds": 213.26,
     "lstm_final_train_mse": [
       0.601078,
       0.650659,

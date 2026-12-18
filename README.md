@@ -155,6 +155,22 @@ report discusses the mechanism in Section 4.8.
 * All Agile numbers are defined once in `agile/sprint_data.py`; the workbook, the figure
   and the report are all generated from it, so they cannot drift apart.
 
+## 5.1 Web console (no command line)
+
+`docs/index.html` is a self-contained page (inline CSS, JS and data; no external
+request) with three sections: **Past** (cleaned 30-minute record, 97 days, with
+range buttons and a hover readout), **Current state** (last observation and the
+40 % irrigation-threshold status) and **Next 12 hours** (forecasts from the last
+observation for the five models). Regenerate it with:
+
+```bash
+python tools/build_site.py
+```
+
+Open the file by double-clicking, or enable GitHub Pages
+(Settings -> Pages -> branch `main`, folder `/docs`) and share
+`https://tanzihao123.github.io/ProjectSem3_2026/`.
+
 ## 6. Licence / attribution
 
 Coursework for *Project Semester 3* (NUIST / SETU). The measurements in `data/raw` are

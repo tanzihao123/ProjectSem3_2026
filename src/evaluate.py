@@ -27,6 +27,7 @@ Usage
 from __future__ import annotations
 
 import time
+from datetime import timedelta
 
 import numpy as np
 import matplotlib
@@ -35,7 +36,7 @@ matplotlib.use("Agg")
 import matplotlib.dates as mdates
 import matplotlib.pyplot as plt
 
-from common import METRICS_JSON, NOISE_JSON, SAMPLE_MINUTES, fig, load_json, save_json
+from common import METRICS_JSON, NOISE_JSON, OUT, SAMPLE_MINUTES, fig, load_json, save_json
 from models import (
     HORIZON_STEPS,
     LinearAR,
@@ -181,6 +182,25 @@ def main() -> None:
         },
     }
     save_json(METRICS_JSON, payload)
+
+    # ------------------------------------------------------------------
+    # forecast from the most recent observation (used by the web console)
+    # ------------------------------------------------------------------
+    last = len(y) - 1
+    future_ts = [
+        ts[last] + timedelta(minutes=SAMPLE_MINUTES * (k + 1)) for k in range(HORIZON_STEPS)
+    ]
+    latest = {
+        "origin_timestamp": ts[last].strftime("%Y-%m-%d %H:%M"),
+        "origin_moisture_pct": round(float(to_phys(y[last])), 2),
+        "timestamps": [t.strftime("%Y-%m-%d %H:%M") for t in future_ts],
+        "models": {},
+        "metrics": metrics,
+    }
+    for m, lbl in zip(models, labels):
+        vals = m.forecast(y[: last + 1], HORIZON_STEPS)
+        latest["models"][lbl] = [round(float(v), 2) for v in to_phys(vals)]
+    save_json(OUT / "latest_forecast.json", latest)
 
     # ------------------------------------------------------------------
     # figures
