@@ -175,7 +175,7 @@ def build_cover(doc) -> None:
         pr = right.paragraphs[0]
         rr = pr.add_run("  " + value if value else " ")
         rr.font.name = "Arial"
-        rr.font.size = Pt(10.5)
+        rr.font.size = Pt(8.5 if len(value) > 40 else 10.5)
         # a rule under the value paragraph = the classic "form field" line
         pPr = pr._p.get_or_add_pPr()
         pBdr = _El("w:pBdr")
