@@ -76,8 +76,8 @@ def fig_denoise(ts, data):
     ax.set_xlabel("Date / time")
     ax.set_ylabel("Soil moisture (% VWC)")
     ax.set_title("Effect of denoising on the soil-moisture channel", fontweight="bold")
-    ax.xaxis.set_major_formatter(mdates.DateFormatter("%m-%d %H:%M"))
-    ax.xaxis.set_major_locator(mdates.HourLocator(byhour=[0, 12]))
+    ax.xaxis.set_major_locator(mdates.AutoDateLocator(minticks=4, maxticks=8))
+    ax.xaxis.set_major_formatter(mdates.ConciseDateFormatter(ax.xaxis.get_major_locator()))
     ax.legend(loc="upper right", fontsize=8, framealpha=0.95)
     for lbl in ax.get_xticklabels():
         lbl.set_rotation(20)
@@ -91,7 +91,8 @@ def fig_timeseries(ts, data):
 
     axes[0].plot(ts, data["soil_moisture_pct"], color=C_CLEAN, lw=1.8)
     axes[0].set_ylabel("Soil moisture\n(% VWC)")
-    axes[0].set_title("Measured environmental signals, 6-9 March 2026", fontweight="bold")
+    axes[0].set_title("Soil moisture and ambient conditions, 12 May - 16 August 2026",
+                      fontweight="bold")
 
     axes[1].plot(ts, data["soil_temp_c"], color=C_TEMP, lw=1.5, label="Soil temperature")
     axes[1].plot(ts, data["air_temp_c"], color="#6a1b9a", lw=1.2, label="Air temperature")
@@ -103,8 +104,8 @@ def fig_timeseries(ts, data):
     axes[2].set_xlabel("Date / time")
 
     for ax in axes:
-        ax.xaxis.set_major_formatter(mdates.DateFormatter("%m-%d %H:%M"))
-        ax.xaxis.set_major_locator(mdates.HourLocator(byhour=[0, 12]))
+        ax.xaxis.set_major_locator(mdates.AutoDateLocator(minticks=4, maxticks=8))
+        ax.xaxis.set_major_formatter(mdates.ConciseDateFormatter(ax.xaxis.get_major_locator()))
     for lbl in axes[-1].get_xticklabels():
         lbl.set_rotation(20)
         lbl.set_ha("right")

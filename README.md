@@ -171,6 +171,15 @@ Open the file by double-clicking, or enable GitHub Pages
 (Settings -> Pages -> branch `main`, folder `/docs`) and share
 `https://tanzihao123.github.io/ProjectSem3_2026/`.
 
+## 5.2 Presentation deck
+
+`docs/ProjectSemester3_Presentation.pptx` (13 slides, 16:9, editable shapes + images,
+speaker notes on every slide) and its PDF. Rebuild with:
+
+```bash
+python tools/build_deck.py
+```
+
 ## 6. Licence / attribution
 
 Coursework for *Project Semester 3* (NUIST / SETU). The measurements in `data/raw` are
