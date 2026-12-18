@@ -474,7 +474,7 @@ def build_ch2(doc) -> None:
          "per user-story increment \u2014 and is exported verbatim in Appendix A. The remote "
          "repository ProjectSem3_2026 on GitHub mirrors the local history; a clean checkout "
          "plus one command (python src/run_pipeline.py) reproduces every number and every "
-         "figure in this report in about forty seconds.")
+         "figure in this report in about five minutes.")
 
 
 # ---------------------------------------------------------------------------

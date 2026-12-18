@@ -1,16 +1,19 @@
 # Project Semester 3 — Using Agile with Raspberry Pi and Sensors for Humidity Trend Modelling and Prediction
 
-An end-to-end demonstrator: an acquisition module for a Raspberry Pi with an FC-28
-soil-moisture sensor samples soil moisture every 30 minutes, the series is cleaned and
-normalised, and five forecasters (persistence, linear trend, AR(4), LSTM, LSTM ensemble)
-produce **12-hour forecasts**. The work was planned and executed inside a single two-week
-Scrum Sprint.
+An end-to-end demonstrator: a Raspberry Pi + FC-28 soil-moisture acquisition path
+(specified and coded, no probe available), a 30-minute soil-moisture series imported from a
+public semi-synthetic dataset, five forecasters (persistence, linear trend, AR(4), LSTM,
+LSTM ensemble) producing **12-hour forecasts**, and the comparison of their accuracy. The
+work was planned and executed inside a single two-week Scrum Sprint.
 
 **No soil-moisture probe was available for this run.** The wiring, the calibration and the
-`spidev` read loop are specified and coded (§3 below), but every measurement in `data/raw`
-is produced by the physics-based simulator in `src/simulate_sensor.py`, not by a probe in a
-pot. That is stated again in §3.1, §3.4 and §4.2 of the report; the report's conclusions
-should be re-checked on real measurements before they are trusted for a deployment.
+`spidev` read loop are specified and coded (§3 below). The measurements come from a public
+dataset instead: the *IoT-based Smart Irrigation Dataset* (Mendeley Data, DOI
+10.17632/8h6s8y3gz2.1, CC BY 4.0), imported by `src/import_external.py` and documented in
+`data/external/PROVENANCE.md`. Its own notes sheet calls it **semi-synthetic**: the
+environmental columns are based on real logs, the soil moisture and irrigation targets are
+simulated, and noise / missing cells / outliers were injected on purpose. This is stated
+again in §3.1, §3.4 and §4.2 of the report.
 
 Everything runs with **numpy + matplotlib only** — no deep-learning framework is required.
 The LSTM is implemented from scratch (forward pass, analytic back-propagation through
@@ -26,7 +29,8 @@ ProjectSem3/
 │   ├── sprint_data.py                 # single source of truth for all Agile artefacts
 │   └── Scrum_Sprint1_Burndown.xlsx    # product backlog, sprint backlog, burndown chart
 ├── data/
-│   ├── raw/                           # sensor_raw.csv (+ sensor_truth.csv for evaluation)
+│   ├── external/                      # original dataset, provenance, derivation steps
+│   ├── raw/                           # sensor_raw.csv (30-min resampled input)
 │   └── processed/                     # cleaned and normalised series
 ├── docs/
 │   ├── ProjectSemester3_Report.docx   # technical report (source)
@@ -101,10 +105,11 @@ python tools/build_report.py                     # 4. DOCX with real page number
 
 ## 3. Running it on real hardware
 
-`src/simulate_sensor.py` exposes `simulate()`. To use a physical rig, replace that function
-with the MCP3008 read below — the CSV schema stays identical, so nothing downstream changes.
-The 620 / 310 calibration pair is the usual value for this module; re-measure it on the
-actual soil and probe spacing before trusting the percentages:
+`src/import_external.py` turns the public 1-minute dataset into the project schema. To use a
+physical rig instead, replace that import step with the MCP3008 read below — the CSV schema
+stays identical, so nothing downstream changes. The 620 / 310 calibration pair is the usual
+value for this module; re-measure it on the actual soil and probe spacing before trusting
+the percentages:
 
 ```python
 import spidev, time, csv
@@ -152,7 +157,7 @@ report discusses the mechanism in Section 4.8.
 
 ## 6. Licence / attribution
 
-Coursework for *Project Semester 3* (NUIST / SETU). The datasets in `data/raw` are produced
-by the simulator described in `src/simulate_sensor.py`, because no soil-moisture sensor was
-available; once a probe is in hand, swap `simulate()` for the MCP3008 read in §3 and re-run
-the pipeline.
+Coursework for *Project Semester 3* (NUIST / SETU). The measurements in `data/raw` are
+resampled from the public dataset described in `data/external/PROVENANCE.md`
+(Ahmad, Z. 2026, DOI 10.17632/8h6s8y3gz2.1, CC BY 4.0; changes are listed there). Once a
+probe is in hand, replace the import step with the MCP3008 read in §3 and re-run.

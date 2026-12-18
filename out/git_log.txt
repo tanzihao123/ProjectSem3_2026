@@ -1,4 +1,9 @@
-﻿fc4f49f|2026-12-16 09:30|docs: report and workbook regenerated on the public dataset
+﻿f132a2b|2026-12-18 09:00|docs: update demo video script to the current dataset and results
+0bec362|2026-12-18 09:00|docs: use the NUIST email on the cover
+863be5d|2026-12-18 09:00|docs: fit the cover fields on one line
+237c4db|2026-12-18 09:00|docs: fill NUIST and SETU IDs on the cover
+bf21296|2026-12-18 09:00|docs: repository URL ProjectSem3_2026, cover metadata, regenerated report
+fc4f49f|2026-12-16 09:30|docs: report and workbook regenerated on the public dataset
 320cbf2|2026-12-15 20:05|docs: report builder, demo video script and submission package
 fa6e3c9|2026-12-14 11:15|feat(diagrams): system architecture and wiring figures
 944041e|2026-12-13 16:25|feat(eval): rolling-origin 12-hour forecasts, metrics and comparison figures
