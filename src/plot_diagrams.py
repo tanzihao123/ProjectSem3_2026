@@ -97,7 +97,7 @@ def wiring() -> None:
                                   (sen, "#fff8e1", "#f9a825")):
         ax.add_patch(plt.Rectangle((x, y), w, h, facecolor=col, edgecolor=ec, lw=1.2))
 
-    ax.text(pi[0] + pi[2] / 2, 4.45, "Raspberry Pi 4\n40-pin header", ha="center",
+    ax.text(pi[0] + pi[2] / 2, 4.45, "Raspberry Pi 5\n40-pin header", ha="center",
             fontsize=8.5, fontweight="bold", color="#1b5e20")
     ax.text(adc[0] + adc[2] / 2, 4.45, "MCP3008", ha="center", fontsize=8.5,
             fontweight="bold", color="#e65100")

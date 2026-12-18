@@ -40,7 +40,7 @@ Show: `agile/Scrum_Sprint1_Burndown.xlsx`, sheets *Sprint Overview*, *Product Ba
 Show: `figures/fig1b_wiring.png`, then the four `spidev` lines in the README.
 
 > "I have to be straight about the hardware: no soil-moisture probe was available, so the
-> rig was specified and coded but not assembled. The design is a Raspberry Pi 4 with an
+> rig was specified and coded but not assembled. The design is a Raspberry Pi 5 with an
 > FC-28 probe. The FC-28 gives an analogue voltage, the Pi has no ADC, so an MCP3008
 > converts it over SPI. The probe is mapped from two reference points, 620 counts in
 > air-dry soil and 310 in saturated soil, to a percentage by volume; those two constants

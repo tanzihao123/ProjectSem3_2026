@@ -486,9 +486,10 @@ def build_ch3(doc) -> None:
     heading(doc, "3.1")
     para(doc,
          "This chapter specifies the sensing rig and the acquisition path. It has to be read "
-         "with one qualification stated up front: no soil-moisture hardware was available during "
-         "the Sprint, so the rig described here was specified, documented and coded but not "
-         "assembled, and every measurement in this report comes from a public dataset "
+         "with one qualification stated up front: the Raspberry Pi 5 shown in Figure 3.1 was "
+         "available, but no soil-moisture probe and no analogue-to-digital converter were, so "
+         "the rig described here was specified, documented and coded but not assembled, and "
+         "every measurement in this report comes from a public dataset "
          "(its provenance is given in Section 4.2). The specification is nevertheless complete "
          "\u2014 component choice, "
          "calibration, pin mapping and read code \u2014 so the same pipeline runs unchanged on "
@@ -500,7 +501,7 @@ def build_ch3(doc) -> None:
     table(doc,
           ["Component", "Role in the system"],
           [
-              ["Raspberry Pi 4 (2 GB)", "Runs the Python logger and, offline, the whole "
+              ["Raspberry Pi 5 (2 GB)", "Runs the Python logger and, offline, the whole "
                                         "modelling pipeline; provides the 3V3 and 5 V rails"],
               ["FC-28 soil-moisture sensor", "Resistive probe with an LM393 comparator board; "
                                              "provides an analogue voltage proportional to "
@@ -514,6 +515,11 @@ def build_ch3(doc) -> None:
           ],
           "Table 3.1  Specified hardware components (design; not assembled during the Sprint)",
           widths=[4.6, 11.6], font_size=8.5, align_center=False)
+
+    figure(doc, "fig1c_pi_photo.jpg",
+           "Figure 3.1  The Raspberry Pi 5 (2 GB) board, power supply, cables and case supplied "
+           "for the project. The FC-28 probe and the MCP3008 converter were not available, so "
+           "the sensing rig was not assembled.", width_cm=8.2)
 
     heading(doc, "3.2")
     para(doc,
@@ -549,10 +555,10 @@ def build_ch3(doc) -> None:
     para(doc,
          "The probe's analogue output cannot be connected directly to the Raspberry Pi, which "
          "has no ADC. The MCP3008 converts it and is read over SPI0 with chip-select CE0. "
-         "Figure 3.1 shows the connection and Table 3.2 gives the pin mapping; the ADC and the "
+         "Figure 3.2 shows the connection and Table 3.2 gives the pin mapping; the ADC and the "
          "sensor are both powered from the Pi's 3V3 rail and all grounds are common.")
     figure(doc, "fig1b_wiring.png",
-           "Figure 3.1  Wiring of the FC-28 probe, the MCP3008 converter and the "
+           "Figure 3.2  Wiring of the FC-28 probe, the MCP3008 converter and the "
            "Raspberry Pi header", width_cm=15.4)
     table(doc,
           ["FC-28", "MCP3008", "Raspberry Pi", "Notes"],
