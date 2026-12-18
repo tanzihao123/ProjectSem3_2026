@@ -86,6 +86,7 @@ SECTIONS = [
     ("4.7", "4.7  Results", 2),
     ("4.8", "4.8  Discussion", 2),
     ("4.9", "4.9  Challenges and potential improvements", 2),
+    ("4.10", "4.10  Interactive web console", 2),
     ("5", "5  CONCLUSION", 1),
     ("R", "REFERENCES", 1),
     ("A", "APPENDIX A  COMMIT HISTORY", 1),
@@ -1035,6 +1036,36 @@ def build_ch4(doc) -> None:
          "alert when the predicted moisture crosses a wilting threshold. That is the step that "
          "turns a coursework pipeline into a product, and it is a natural next Sprint.")
 
+    heading(doc, "4.10")
+    para(doc,
+         "After the Sprint closed, the results were packaged as a one-page web console so that "
+         "the work can be inspected without a command line. The page is a single self-contained "
+         "HTML file served by GitHub Pages at "
+         "https://tanzihao123.github.io/ProjectSem3_2026/ ; its CSS, JavaScript and data are "
+         "inline, it loads no external library and makes no network request at run time, so the "
+         "same file also works offline. It is an extension added after the Sprint and was not "
+         "part of the Scrum commitment.")
+    para(doc,
+         "The page answers three questions in that order. Past shows the cleaned 30-minute "
+         "record of the 97 days with a range selector (all, last 30 days, last 7 days) and a "
+         "hover readout, with the irrigation threshold drawn at about 40 % so that the "
+         "saw-tooth pattern is visible at a glance. Current state shows the last sample "
+         "(2026-08-16 23:30, 50.8 % VWC), its status relative to the threshold (above it, so no "
+         "irrigation is needed) and the soil temperature, air temperature and humidity of the "
+         "same moment. Next 12 hours charts the five forecasts issued from that last "
+         "observation, AR(4) highlighted, against the observed previous 24 hours.")
+    para(doc,
+         "The page deliberately repeats the same caveats as this report: the footer names the "
+         "public dataset and its CC BY 4.0 licence, states that it is semi-synthetic, and the "
+         "forecast chart quotes the held-out accuracy of each model (AR(4) RMSE 2.95 % VWC) "
+         "instead of presenting the predictions as measurements. The page is regenerated from "
+         "the same artefacts as the report — data/processed/sensor_clean.csv, "
+         "out/latest_forecast.json and out/model_metrics.json — by tools/build_site.py, "
+         "so the console and the document cannot disagree.")
+    figure(doc, "fig12_web_console.png",
+           "Figure 4.11  The web console: Past, Current state and Next 12 hours in one page "
+           "(\u201cSoil Moisture — Past, Current, Forecast\u201d)", width_cm=15.6)
+
 
 # ---------------------------------------------------------------------------
 # chapter 5, references, appendices
@@ -1053,7 +1084,8 @@ def build_ch5(doc) -> None:
          f"reduce the estimated high-frequency noise from "
          f"{cand('raw_interpolated', 'sigma_noise_est')} to "
          f"{cand('median_then_moving_average', 'sigma_noise_est')} percentage points, and a "
-         "single command regenerates every figure in this report.")
+         "single command regenerates every figure in this report. The same data and forecasts "
+         "are presented in a one-page web console that needs no command line (Section 4.10).")
     para(doc,
          "The modelling result is more interesting than a winner. The series is a saw-tooth "
          "driven by an irrigation controller, and on it a short-lag autoregressive model "
