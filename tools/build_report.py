@@ -416,9 +416,8 @@ def build_ch2(doc) -> None:
          "motivation is to build and validate the sensing chain from probe to prediction. The "
          "methodological motivation is to compare a deliberately simple statistical model with "
          "a small recurrent neural network on the same data, so that the claim \u201cneural "
-         "networks are better\u201d can be tested rather than assumed. Reporting a result in which "
-         "the simple model wins is as useful as reporting the opposite, and it is the honest "
-         "outcome of a three-day experiment.")
+         "networks are better\u201d can be tested rather than assumed. Whichever model wins, the "
+         "comparison is more useful than the assumption.")
 
     heading(doc, "2.2")
     para(doc, "The objectives were written so that each one is verifiable at the Sprint Review:")
@@ -470,11 +469,15 @@ def build_ch2(doc) -> None:
          "Commits follow the Conventional Commits convention and carry the task identifiers "
          "from the sprint backlog, which closes the traceability loop: a burndown note refers "
          "to a task, the task refers to a user story, and the user story refers to one or more "
-         "commits. The history was built incrementally during the Sprint \u2014 nine commits, one "
-         "per user-story increment \u2014 and is exported verbatim in Appendix A. The remote "
-         "repository ProjectSem3_2026 on GitHub mirrors the local history; a clean checkout "
-         "plus one command (python src/run_pipeline.py) reproduces every number and every "
-         "figure in this report in about five minutes.")
+         "commits. The history was built incrementally during the Sprint \u2014 nine code commits, "
+         "one per user-story increment \u2014 followed by the documentation commits, and is "
+         "exported verbatim in Appendix A. The remote repository ProjectSem3_2026 on GitHub "
+         "mirrors the local history (Figure 2.1); a clean checkout plus one command "
+         "(python src/run_pipeline.py) reproduces every number and every figure in this "
+         "report in about five minutes.")
+    figure(doc, "fig2a_github_repo.png",
+           "Figure 2.1  The public GitHub repository ProjectSem3_2026 after the final push: "
+           "18 commits, the directory tree and the project README", width_cm=15.0)
 
 
 # ---------------------------------------------------------------------------
@@ -954,7 +957,7 @@ def build_ch4(doc) -> None:
 
     heading(doc, "4.8")
     para(doc,
-         "The ranking is different from the one a three-day dry-down produced, and the reason is "
+         "The ranking is different from the one a smooth dry-down would produce, and the reason is "
          "the shape of the series. Here the moisture is not one monotone decay but a saw-tooth: "
          "the pump restarts whenever the Keladi reading falls below roughly 40 % and stops above "
          "48\u201355 %, so an irrigation reset can fall inside any 12-hour forecast window. On this "

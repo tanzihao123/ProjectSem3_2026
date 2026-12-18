@@ -1,4 +1,7 @@
-﻿f132a2b|2026-12-18 09:00|docs: update demo video script to the current dataset and results
+﻿20165c6|2026-12-18 11:00|docs: add Raspberry Pi 5 photo, correct Pi model, renumber Figure 3.x
+c72c8d0|2026-12-18 10:00|docs: regenerate report (appendix log, run-time note)
+b961d97|2026-12-18 10:00|docs: README dataset wording, run-time note, refresh commit appendix
+f132a2b|2026-12-18 09:00|docs: update demo video script to the current dataset and results
 0bec362|2026-12-18 09:00|docs: use the NUIST email on the cover
 863be5d|2026-12-18 09:00|docs: fit the cover fields on one line
 237c4db|2026-12-18 09:00|docs: fill NUIST and SETU IDs on the cover
